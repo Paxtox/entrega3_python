@@ -1,0 +1,19 @@
+{% extends 'mi_app/base.html' %}
+
+{% block titulo %} Productos {% endblock %}
+
+{% block contenido %}
+    <h2>Listado de Productos</h2>
+    <ul>
+        {% for producto in productos %}
+            <li>
+                <strong>{{ producto.nombre }}</strong> - 
+                Precio: ${{ producto.precio }} 
+                (Categoría: {{ producto.categoria.nombre }})
+            </li>
+        {% empty %}
+            <li>No hay productos cargados todavía.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'inicio' %}">Volver al inicio</a>
+{% endblock %}
